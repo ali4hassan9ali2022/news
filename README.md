@@ -1,63 +1,114 @@
+<div align="center">
+
 # 📰 News App
 
-A simple **Flutter** news application with **Dark & Light mode support**,  
-fetching the latest news from an API with category filtering and search functionality.
+**A news app built with Flutter and BLoC that shows the latest headlines by category.**
 
----
+Read top stories in Business, Sports, Health, and Science, search any topic, and open full articles without leaving the app.
 
-## 🚀 Features
-- Browse the latest news from API.
-- Filter news by categories (Business, Sports, Technology...).
-- Search for articles.
-- Dark & Light themes with persistent user preference using `SharedPreferences`.
-- Clean and responsive UI.
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![BLoC](https://img.shields.io/badge/State-BLoC%20%2F%20Cubit-7B61FF?style=for-the-badge)
+![NewsAPI](https://img.shields.io/badge/API-NewsAPI-E34F26?style=for-the-badge)
+
+</div>
 
 ---
 
 ## 📸 Screenshots
-| Light Mode | Dark Mode |
-|------------|-----------|
-| ![light](screenshots/light.png) | ![dark](screenshots/dark.png) |
+
+| Business | Sports | Search | Article | Dark Mode |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="screenshots/business.png" width="170"/> | <img src="screenshots/sports.png" width="170"/> | <img src="screenshots/search.png" width="170"/> | <img src="screenshots/article.png" width="170"/> | <img src="screenshots/dark.png" width="170"/> |
+
+---
+
+## ✨ Features
+
+- 📂 **4 news categories** — Business, Sports, Health, and Science, each managed by its own Cubit
+- 🔍 **Search** for any news topic
+- 🌐 **Read full articles in-app** using WebView
+- 🌙 **Dark / Light mode**, saved with Shared Preferences
+- ⚠️ Friendly **error screens** when the request fails
+- 🐞 Custom **BLoC observer** for easier debugging
 
 ---
 
 ## 🛠️ Tech Stack
-- [Flutter](https://flutter.dev/)  
-- [Dart](https://dart.dev/)  
-- [Bloc / Cubit](https://bloclibrary.dev/#/) for state management  
-- [SharedPreferences](https://pub.dev/packages/shared_preferences) for theme persistence  
+
+| Category | Tools |
+|---|---|
+| Framework | Flutter, Dart |
+| State Management | BLoC / Cubit (`flutter_bloc`) |
+| Networking | Dio + [NewsAPI](https://newsapi.org/) |
+| Architecture | Repository pattern |
+| Dependency Injection | GetIt |
+| Error Handling | Dartz (`Either`) |
+| Navigation | GoRouter |
+| Local Storage | Shared Preferences |
+| Other | WebView Flutter, HexColor |
 
 ---
 
-## ⚙️ Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/username/news_app.git
-   cd news_app
-## Install dependencies
-    flutter pub get
-## Run the app
-    flutter run
-## Folder Structure
-    lib/
- ├─ main.dart
- ├─ Core/
- │   └─ Api/
- │   └─ Cache/
- │   └─ errors/
- │   └─ Helper/
- │   └─ Utils/
- │   └─ Widgets/
- ├─ Cubit/
- │   ├─ App_cubit/
- │   ├─ healths_cubit/
- │   └─ News_cubit/
- │   └─ sciences_cubit/
- │   └─ Search_cubit/
- │   └─ Sports_cubit/
- ├─ Layout/
- ├─ Models/
- └─ Repo/
- └─ Theme/
- └─ Views/
+## 🏗️ Project Structure
 
+```
+lib/
+├── Core/
+│   ├── Api/              # Dio ApiService
+│   ├── Cache/            # Shared Preferences helper
+│   ├── errors/           # Failure classes
+│   ├── Helper/
+│   ├── Utils/            # Router, service locator
+│   └── Widgets/          # Category list, app bar, error widget…
+├── Cubit/
+│   ├── App_cubit/        # Theme & navigation
+│   ├── News_cubit/       # Business news
+│   ├── Sports_cubit/
+│   ├── healths_cubit/
+│   ├── sciences_cubit/
+│   └── Search_cubit/
+├── Layout/               # Main layout with bottom navigation
+├── Models/               # Article model
+├── repo/                 # NewsRepo + implementation
+├── Theme/
+├── Views/                # Category screens, search, WebView
+└── main.dart
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Flutter SDK **3.7+**
+- A free API key from [newsapi.org](https://newsapi.org/register)
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/ali4hassan9ali2022/news.git
+cd news
+
+# 2. Install dependencies
+flutter pub get
+
+# 3. Add your NewsAPI key in lib/repo/news_repo_impl.dart
+
+# 4. Run the app
+flutter run
+```
+
+> ℹ️ The free NewsAPI plan only works on `localhost` / debug builds.
+
+---
+
+## 👨‍💻 Author
+
+**Ali Kasrawy** – Flutter Developer
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ali-kasrawy-19bab8294/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ali4hassan9ali2022)
+
+⭐ If you like this project, give it a star!
