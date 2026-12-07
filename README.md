@@ -17,9 +17,11 @@ Read top stories in Business, Sports, Health, and Science, search any topic, and
 
 ## 📸 Screenshots
 
-| Business | Sports | Search | Article | Dark Mode |
+| Business | Sports | Science | Search | Dark Mode |
 |:---:|:---:|:---:|:---:|:---:|
-| <img src="screenshots/business.png" width="170"/> | <img src="screenshots/sports.png" width="170"/> | <img src="screenshots/search.png" width="170"/> | <img src="screenshots/article.png" width="170"/> | <img src="screenshots/dark.png" width="170"/> |
+| <img src="docs/screenshots/business.png" width="170"/> | <img src="docs/screenshots/sports.png" width="170"/> | <img src="docs/screenshots/science.png" width="170"/> | <img src="docs/screenshots/search.png" width="170"/> | <img src="docs/screenshots/dark_business.png" width="170"/> |
+
+> Screenshots are taken automatically from the web build — see [Updating the screenshots](#-updating-the-screenshots).
 
 ---
 
@@ -74,6 +76,10 @@ lib/
 ├── Theme/
 ├── Views/                # Category screens, search, WebView
 └── main.dart
+tool/
+└── screenshots.dart      # Takes the README screenshots
+docs/
+└── screenshots/          # Generated screenshots
 ```
 
 ---
@@ -101,6 +107,19 @@ flutter run
 ```
 
 > ℹ️ The free NewsAPI plan only works on `localhost` / debug builds.
+
+---
+
+## 📷 Updating the screenshots
+
+The screenshots above are made by a script that opens the web build in headless Chrome, visits the tabs, runs a search, and saves each screen. Google Chrome must be installed. The news is live, so the pictures change on every run.
+
+```bash
+flutter build web --release
+dart run tool/screenshots.dart
+```
+
+The images are saved to `docs/screenshots/`. The article screen is not included because WebView does not run on the web.
 
 ---
 
